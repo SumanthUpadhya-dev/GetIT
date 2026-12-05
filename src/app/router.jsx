@@ -1,4 +1,4 @@
-import { lazy, Suspense } from 'react';
+import { lazy, Suspense, useEffect } from 'react';
 import { Navigate, Route, Routes, useLocation } from 'react-router-dom';
 import { useAuth } from '../context/AuthContext.jsx';
 import { StorefrontLayout } from '../components/storefront/StorefrontLayout.jsx';
@@ -136,6 +136,16 @@ function ProtectedCustomerRoute({ children }) {
   return children;
 }
 
+function ScrollToTop() {
+  const { pathname, search, hash } = useLocation();
+  useEffect(() => {
+    if (!hash) {
+      window.scrollTo({ top: 0, left: 0, behavior: 'auto' });
+    }
+  }, [pathname, search, hash]);
+  return null;
+}
+
 export function AppRouter() {
   const { setupMissing, refreshAuthorization } = useAuth();
 
@@ -144,8 +154,10 @@ export function AppRouter() {
   }
 
   return (
-    <Suspense fallback={<RouteFallback />}>
-      <Routes>
+    <>
+      <ScrollToTop />
+      <Suspense fallback={<RouteFallback />}>
+        <Routes>
         {/* Public & Customer Storefront Routes */}
         <Route element={<StorefrontLayout />}>
           <Route path="/" element={<HomePage />} />
@@ -243,5 +255,6 @@ export function AppRouter() {
         <Route path="*" element={<Navigate to="/" replace />} />
       </Routes>
     </Suspense>
+    </>
   );
 }

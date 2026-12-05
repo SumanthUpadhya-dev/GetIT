@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useMemo, useState } from 'react';
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { Link, useNavigate, useParams } from 'react-router-dom';
 import { Heart, Package, ShoppingBag, Star, ShieldCheck, Info } from 'lucide-react';
 import {
@@ -36,6 +36,7 @@ export function ProductDetailPage() {
   const [reviewTitle, setReviewTitle] = useState('');
   const [reviewBody, setReviewBody] = useState('');
   const [submittingReview, setSubmittingReview] = useState(false);
+  const scrolledSlugRef = useRef(null);
 
   const load = useCallback(async () => {
     setLoading(true);
@@ -55,6 +56,17 @@ export function ProductDetailPage() {
       setLoading(false);
     }
   }, [slug]);
+
+  useEffect(() => {
+    window.scrollTo({ top: 0, left: 0, behavior: 'auto' });
+  }, [slug]);
+
+  useEffect(() => {
+    if (!loading && product && scrolledSlugRef.current !== slug) {
+      scrolledSlugRef.current = slug;
+      window.scrollTo({ top: 0, left: 0, behavior: 'auto' });
+    }
+  }, [loading, product, slug]);
 
   useEffect(() => {
     load();
