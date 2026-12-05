@@ -1,0 +1,48 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Manrope", ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --color-ink: #171613;
+  --color-ink-soft: #34322d;
+  --color-paper: #fcfbf8;
+  --color-white: #ffffff;
+  --color-sand-50: #f7f4ed;
+  --color-sand-100: #efe9dd;
+  --color-sand-200: #e4dccf;
+  --color-stone-500: #6f6a61;
+  --color-stone-700: #4d4841;
+  --color-line: #e8e4dc;
+  --color-gold: #d99a24;
+  --color-gold-soft: #f8eed8;
+  --color-success: #2a6b49;
+  --color-success-soft: #e9f5ee;
+  --color-warning: #9a5d10;
+  --color-warning-soft: #fdf3e4;
+  --color-danger: #b0332d;
+  --color-danger-soft: #fceceb;
+  --color-focus: #356fc5;
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    background-color: var(--color-paper);
+    color: var(--color-ink);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-focus);
+    outline-offset: 2px;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+      scroll-behavior: auto !important;
+    }
+  }
+}

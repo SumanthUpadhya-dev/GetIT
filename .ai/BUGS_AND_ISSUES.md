@@ -1,0 +1,11 @@
+# Bugs, Issues & Known Risks (Phase 1)
+
+| ID | Severity | Area | Status | Description & Mitigation |
+|---|---|---|---|---|
+| ISS-001 | P0 (Blocker) | Supabase Execution | OPEN (Owner Action) | `database_setup.sql` has been statically cross-checked against all frontend queries, but **has not been executed** against a live Supabase project yet. Live RLS and runtime behavior remain unverified until owner runs `database_setup.sql` and tests sign-in. |
+| ISS-002 | P1 | PowerShell Execution Policy | OBSERVED | Local Windows environment blocks `npm.ps1` via PowerShell ExecutionPolicy (`PSSecurityException`). Running `npm.cmd` works cleanly (`npm 11.20.0`, `node v26.13.0`). |
+| ISS-003 | P1 | Staff Auth User Creation | KNOWN DESIGN CONSTRAINT | App uses browser `@supabase/supabase-js` without a server-side Edge Function. New staff Auth users must be provisioned in Supabase Dashboard -> Authentication -> Users (or promoted from `profiles` after sign-up) before assigning roles/overrides in `/admin/staff`. |
+| ISS-004 | P0 | Profit & Tax Compliance | BLOCKED (Owner Decisions) | Profit reporting and live GST invoice issuance remain disabled/blocked until COGS/profit formulas, GSTIN, HSN slabs, and seller-of-record model are approved by owner and tax advisor. |
+| ISS-005 | P0 | Phase 2 & Phase 3 SQL Execution | APPLIED (OWNER CONFIRMED) | Owner confirmed SQL Editor execution succeeded (`shows success` on 2026-12-04). Live runtime E2E verification against the running app remains next. |
+| ISS-006 | P1 | Phase 1 `profiles_update_admin_only` Scope | FIXED IN PHASE 3 SQL | Phase 1 policy permitted `customers.manage` updates without `account_type = 'customer'`. `supabase_phase3_staff.sql` replaces it with `profiles_update_customer_status_only` and moves staff activation/suspension into `manage_staff_account_status`. |
+| BUG-001 | P0 | Modal Input Focus Loss | FIXED & VERIFIED | `Modal.jsx` included `onClose` in the `useEffect` dependency array alongside `panelRef.current?.focus()`, causing inline `onClose` callbacks to refocus the modal wrapper on every keystroke inside modal inputs. Fixed by storing `onClose` in `onCloseRef` and depending only on `[open]`; regression-tested in `src/test/modal.test.jsx`. |
