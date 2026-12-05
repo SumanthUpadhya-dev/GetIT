@@ -31,4 +31,14 @@ describe('GetIT Admin Initialization & Setup Guard', () => {
     expect(env.isConfigured).toBe(true);
     expect(env.supabaseAnonKey).toBe('sb_publishable_test_key');
   });
+
+  it('mounts App without crashing and shows SetupRequiredView when env is missing', async () => {
+    vi.stubEnv('VITE_SUPABASE_URL', '');
+    vi.stubEnv('VITE_SUPABASE_PUBLISHABLE_KEY', '');
+    vi.stubEnv('VITE_SUPABASE_ANON_KEY', '');
+    vi.resetModules();
+    const { App } = await import('../app/App.jsx');
+    render(<App />);
+    expect(screen.getByText(/Database Setup Required/i)).toBeInTheDocument();
+  });
 });

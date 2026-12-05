@@ -30,10 +30,11 @@ export function SetupRequiredView({ onRetry }) {
 
         <ol className="mt-5 list-decimal space-y-2.5 rounded-2xl border border-line bg-white p-5 pl-9 text-sm text-ink-soft">
           <li>
-            Copy <code className="rounded bg-sand-100 px-1.5 py-0.5 text-xs">.env.example</code> to{' '}
-            <code className="rounded bg-sand-100 px-1.5 py-0.5 text-xs">.env</code> and set{' '}
-            <code className="rounded bg-sand-100 px-1.5 py-0.5 text-xs">VITE_SUPABASE_URL</code> and{' '}
-            <code className="rounded bg-sand-100 px-1.5 py-0.5 text-xs">VITE_SUPABASE_PUBLISHABLE_KEY</code>.
+            Set <code className="rounded bg-sand-100 px-1.5 py-0.5 text-xs">VITE_SUPABASE_URL</code> and{' '}
+            <code className="rounded bg-sand-100 px-1.5 py-0.5 text-xs">VITE_SUPABASE_PUBLISHABLE_KEY</code>{' '}
+            in your local <code className="rounded bg-sand-100 px-1.5 py-0.5 text-xs">.env</code> (from{' '}
+            <code className="rounded bg-sand-100 px-1.5 py-0.5 text-xs">.env.example</code>) or in{' '}
+            <strong>Vercel → Project Settings → Environment Variables</strong> (and trigger a fresh deploy).
           </li>
           <li>
             Open your Supabase project&apos;s <strong>SQL Editor</strong> and execute{' '}
